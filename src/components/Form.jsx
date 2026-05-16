@@ -1,10 +1,13 @@
-import {api_key, base_url} from "../utils/constants.js";
+import {useDispatch} from "react-redux";
+import {fetchWeather} from "../actions/weatherAction.js";
 
-const Form = ({getWeater}) => {
+const Form = () => {
+    const dispatch = useDispatch();
+
     const handleSubmit = e => {
         e.preventDefault()
         const city = e.currentTarget.city.value.trim();
-        getWeater(city);
+        dispatch(fetchWeather(city));
     }
 
     return (
